@@ -39,4 +39,10 @@ int multiplicationTop3 = top3.Select(id => int.Parse(id)).Aggregate((a, b) => a 
 
 Console.WriteLine($"{multiplicationTop3}");
 // TODO: Add Part 2 after you unlock it on Advent of Code.
+
+List<string> bottom3 = dictionary.OrderBy(pair => pair.Value).Take(3).Select(pair => pair.Key).ToList();
+
+int multiplicationBottom3 = bottom3.Select(id => int.Parse(id)).Aggregate((a, b) => a * b);
+
+Console.WriteLine($"{multiplicationBottom3}");
 return 0;
